@@ -1,0 +1,54 @@
+// 대진, 진행, 점수 계산. 화면과 분리해 test/game.test.mjs에서 검사합니다.
+(function (g) {
+  const N = 16, MATCHES = 15;
+  function order(seed) {
+    let a = seed >>> 0;
+    const rnd = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const o = [...Array(N).keys()];
+    for (let i = N - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    return o;
+  }
+  // picks: 각 경기의 승자(0 = 왼쪽, 1 = 오른쪽). 후보 번호는 AI 순위 순서(0 = AI 1위)
+  function play(seed, picks) {
+    let round = order(seed), next = [], n = 0;
+    const matches = [], reached = Array(N).fill(0); // 0 = 16강 탈락 ... 3 = 준우승, 4 = 우승
+    for (;;) {
+      for (let i = 0; i < round.length; i += 2) {
+        const pair = [round[i], round[i + 1]];
+        if (n >= picks.length) return { done: false, pair, size: round.length, index: i / 2 + 1, played: n };
+        const w = pair[picks[n]], l = pair[1 - picks[n++]]; matches.push({ w, l }); reached[w]++; next.push(w);
+      }
+      if (next.length === 1) return { done: true, winner: next[0], reached, matches, played: n };
+      round = next; next = [];
+    }
+  }
+  // 한 경기에서 AI가 고른 쪽: 더 자주 언급한 후보. 똑같이 언급했거나 둘 다 언급하지 않으면 null
+  function aiPick(items, id, { w, l }) {
+    const rate = (i) => { const v = items[i].votes[id]; return v && v[1] > 0 ? v[0] / v[1] : null; };
+    const a = rate(w), b = rate(l);
+    return a === null || b === null || a === b ? null : a > b ? w : l;
+  }
+  // 비교 가능한 경기가 MIN_COMPARED보다 적은 AI는 우연일 수 있어 순위에서 제외
+  const MIN_COMPARED = 5;
+  function compare({ models, items }, matches) {
+    return models.map((m) => {
+      const p = matches.map((x) => [aiPick(items, m.id, x), x.w]).filter(([a]) => a !== null);
+      return { ...m, compared: p.length, same: p.filter(([a, w]) => a === w).length };
+    }).filter((m) => m.compared >= MIN_COMPARED)
+      .sort((a, b) => b.same * a.compared - a.same * b.compared || b.compared - a.compared);
+  }
+  // 한 경기를 본 AI들의 반응: 고를 수 있었던 AI 수와 나와 같은 쪽을 고른 AI 수
+  function reaction({ models, items }, match) {
+    const p = models.map((m) => aiPick(items, m.id, match)).filter((x) => x !== null);
+    return { compared: p.length, same: p.filter((x) => x === match.w).length };
+  }
+  // 대진이 같아도 고른 결과에 따라 뒤 경기의 상대가 달라진다. 그래서 친구가 더 높은 라운드까지 올린 후보를
+  // 친구의 선택으로 보고, 같은 라운드에서 떨어진 두 후보는 비교하지 않는다(null)
+  const friendPick = (reached, { w, l }) => reached[w] === reached[l] ? null : reached[w] > reached[l] ? w : l;
+  function compareFriend(reached, matches) {
+    const p = matches.map((x) => [friendPick(reached, x), x.w]).filter(([a]) => a !== null);
+    return { compared: p.length, same: p.filter(([a, w]) => a === w).length };
+  }
+  const stage = (r) => ["16강 탈락", "8강 탈락", "4강 탈락", "준우승", "우승"][r];
+  g.Game = { N, MATCHES, order, play, stage, aiPick, compare, reaction, friendPick, compareFriend };
+})(globalThis);

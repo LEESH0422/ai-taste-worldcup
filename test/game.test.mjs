@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import "../game.js";
+const { order, play, compare, reaction, compareFriend } = globalThis.Game;
+const items = [...Array(16).keys()].map((i) => ({ votes: { up: [16 - i, 20], down: [i, 20], flat: [3, 20], none: [0, 0] } }));
+const models = ["down", "flat", "none", "up"].map((id) => ({ id, name: id }));
+test("AI별 비교: 같은 취향, 반대 취향, 비교 불가를 구분한다", () => {
+  const p = []; let s; while (!(s = play(9, p)).done) p.push(s.pair[0] < s.pair[1] ? 0 : 1);
+  assert.equal(s.matches.length, 15);
+  assert.deepEqual(compare({ models, items }, s.matches).map((m) => [m.id, m.same, m.compared]), [["up", 15, 15], ["down", 0, 15]]);
+});
+test("같은 시드는 같은 대진이고 후보가 겹치지 않는다", () => {
+  assert.deepEqual(order(42), order(42)); assert.notDeepEqual(order(42), order(43));
+  assert.equal(new Set(order(42)).size, 16);
+});
+test("15번 고르면 끝나고 단계별 인원이 맞는다", () => {
+  for (let s = 1; s < 300; s++) {
+    const p = [...Array(15)].map((_, i) => (s >> i % 9) & 1);
+    assert.equal(play(s, p.slice(0, 14)).done, false);
+    const r = play(s, p); assert.equal(r.done, true); assert.equal(r.reached[r.winner], 4);
+    assert.deepEqual([0, 1, 2, 3, 4].map((k) => r.reached.filter((x) => x === k).length), [8, 4, 2, 1, 1]);
+  }
+});
+test("항상 AI 상위를 고르면 AI 1위가 우승한다", () => {
+  const p = []; let s; while (!(s = play(7, p)).done) p.push(s.pair[0] < s.pair[1] ? 0 : 1);
+  assert.equal(s.winner, 0);
+});
+test("AI 반응: 고를 수 없는 AI는 빼고 센다", () => {
+  assert.deepEqual(reaction({ models, items }, { w: 0, l: 5 }), { compared: 2, same: 1 });
+  assert.deepEqual(reaction({ models: models.filter((m) => m.id === "none"), items }, { w: 0, l: 5 }), { compared: 0, same: 0 });
+});
+test("친구 비교: 똑같이 고르면 15번 모두 같고, 첫 라운드를 반대로 고르면 8번 모두 다르다", () => {
+  for (let s = 1; s < 200; s++) {
+    const p = [...Array(15)].map((_, i) => (s >> i % 7) & 1), a = play(s, p);
+    assert.deepEqual(compareFriend(a.reached, a.matches), { compared: 15, same: 15 });
+    const b = play(s, p.map((x) => 1 - x)), c = compareFriend(a.reached, b.matches.slice(0, 8));
+    assert.deepEqual(c, { compared: 8, same: 0 });
+  }
+});
