@@ -27,7 +27,7 @@
 
 ## 색, 아이콘, 국기
 
-`art.js`에 있습니다. 저작권과 초상권 문제가 없도록 후보 사진은 쓰지 않습니다. 아이콘은 직접 그렸고, 국기는 [flag-icons](https://github.com/lipis/flag-icons)(MIT)입니다. 주제를 바꾸면 `TOPICS`에 아이콘을 지정하세요. 지정하지 않으면 별이 나옵니다.
+`art.js`에 있습니다. 저작권과 초상권 문제가 없도록 후보 사진은 쓰지 않습니다. 예외로 "여행 갈 나라"에는 위키미디어 공용의 자유 이용 사진을 쓰며, 작가와 라이선스는 [credits.html](credits.html)에, 화면 설정은 `photos.js`에 있습니다. 사진이 없는 나라는 국기만 나옵니다. 아이콘은 직접 그렸고, 국기는 [flag-icons](https://github.com/lipis/flag-icons)(MIT)입니다. 주제를 바꾸면 `TOPICS`에 아이콘을 지정하세요. 지정하지 않으면 별이 나옵니다.
 
 ## 배포와 테스트
 

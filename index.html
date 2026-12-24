@@ -50,6 +50,14 @@ h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .react b{background:var(--k);color:var(--c);padding:.45em .9em;border-radius:99px;text-align:center}
 .react i{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid var(--k);margin:0 4px}.react i.y{background:var(--k)}
 @keyframes pop{from{opacity:0;translate:0 12px}}
+.duel .photo::before{z-index:1;opacity:1;background:linear-gradient(#0000 35%,#000000b8);mask:none}
+.duel .photo{justify-content:flex-end;padding-bottom:7vh;text-shadow:0 2px 18px #0009}
+.duel .photo.win{padding-bottom:max(130px,21vh)}
+.duel .photo>span,.duel .photo .flag{z-index:2}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .flag{width:clamp(44px,9vmin,72px);box-shadow:0 0 0 3px #fff}
+.photo small{display:block;font-size:clamp(16px,.32em,28px);font-weight:600;letter-spacing:-.02em;margin-top:.35em}
+.photo .react{text-shadow:none;bottom:4%;z-index:3}
 /* 결과 */
 .res h1{font-size:clamp(42px,11.5vw,84px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
@@ -78,19 +86,20 @@ th{font-size:14px;color:var(--mute);font-weight:500}
 th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 td:first-child{font-weight:700}td:nth-child(2),td.na{color:var(--mute)}td.same{color:var(--ai);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin-top:16px}
-footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{color:inherit}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{color:inherit}footer a+a{margin-left:14px}
 @media(hover:hover){.duel button:hover{filter:brightness(1.05)}.cats button:hover{filter:brightness(1.05)}}
-@media(max-width:640px){.bars>div{grid-template-columns:7.5em 1fr 3em}.duel{flex-direction:column}.duel .icon{width:44%;bottom:-14%}.flag{width:min(38%,17vh)}.cats{grid-template-columns:1fr 1fr}.cats button{font-size:22px;padding:16px;gap:16px}.cats .icon{width:46px;height:46px}}
+@media(max-width:640px){.bars>div{grid-template-columns:7.5em 1fr 3em}.duel{flex-direction:column}.duel .icon{width:44%;bottom:-14%}.duel .photo{padding-bottom:24px}.duel .photo:first-child{padding-bottom:42px}.duel .photo.win{padding-bottom:112px}.photo .react{font-size:17px;gap:6px}.flag{width:min(38%,17vh)}.cats{grid-template-columns:1fr 1fr}.cats button{font-size:22px;padding:16px;gap:16px}.cats .icon{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="demo" hidden>예시 데이터입니다. AI와 순위는 모두 가짜예요.</div>
 <main id="app"></main>
-<footer>Source: <a href="https://www.genrank.com/ko-kr">GenRank.com</a></footer>
+<footer>Source: <a href="https://www.genrank.com/ko-kr">GenRank.com</a> <a href="credits.html">사진 출처</a></footer>
 <script src="data.js"></script>
 <script src="game.js"></script>
 <script src="art.js"></script>
+<script src="photos.js"></script>
 <script>
 const D = window.WORLDCUP, app = document.getElementById("app");
 document.getElementById("demo").hidden = !D.demo;
@@ -101,6 +110,7 @@ function show(cls, ...kids) { app.replaceChildren(cls ? el("div", { className: "
 const clearHash = () => history.replaceState(null, "", location.pathname + location.search);
 
 const paint = (n, i) => { const a = Art.style(i); n.style.setProperty("--c", a.color); n.style.setProperty("--k", a.ink); n.classList.add(a.pattern); return n; };
+const photo = (id) => topic.key === "places-travel-countries" && Object.hasOwn(PHOTOS, items[id].name) ? PHOTOS[items[id].name] : null;
 // 나라는 국기, 나머지는 주제 아이콘
 const mark = (id) => { const f = Art.flag(topic.key, items[id].name); return f ? el("img", { className: "flag", src: f, alt: "" }) : Art.icon(topic.key); };
 function home() {
@@ -112,7 +122,7 @@ function setup(t, w, s, p, f) { topic = t; week = w; edition = t.editions[w]; it
 // versus가 있으면 친구와 같은 주, 같은 대진으로 시작
 function start(t, versus) {
   setup(t, versus ? versus.week : Object.keys(t.editions).sort().at(-1), versus ? versus.seed : crypto.getRandomValues(new Uint32Array(1))[0], [], versus ? versus.picks : null); clearHash();
-  for (const i of items) { const f = Art.flag(t.key, i.name); if (f) new Image().src = f; } // 국기 미리 받기
+  items.forEach((i, id) => { for (const f of [Art.flag(t.key, i.name), photo(id)?.file]) if (f) new Image().src = f; }); // 국기와 사진 미리 받기
   duel();
 }
 function duel(focus) {
@@ -122,6 +132,11 @@ function duel(focus) {
   const name = s.size === 2 ? "결승" : s.size + "강";
   const cards = s.pair.map((id, side) => {
     const n = items[id].name, b = paint(el("button", { onclick: () => choose(side) }, mark(id), el("span", {}, n)), id);
+    const ph = photo(id);
+    if (ph) { // 관광지 사진 위에 흰 글자
+      const img = el("img", { className: "scene", src: ph.file, alt: "" }); img.style.objectPosition = ph.pos;
+      b.prepend(img); b.classList.add("photo"); b.style.setProperty("--k", "#fff"); b.style.setProperty("--c", "#17130f"); b.lastChild.append(el("small", {}, ph.place));
+    }
     const longest = Math.max(...n.split(/\s+/).map((w) => w.length)); // 긴 후보명은 작게
     b.style.fontSize = `clamp(26px, ${Math.min(15, 78 / Math.max(longest, n.length / 2))}vmin, 120px)`;
     return b;

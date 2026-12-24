@@ -1,4 +1,4 @@
-// 후보 색과 무늬, 주제 아이콘, 국기. 저작권 걱정이 없도록 사진은 쓰지 않습니다.
+// 후보 색과 무늬, 주제 아이콘, 국기. 관광지 사진은 photos.js에 있습니다.
 // 아이콘은 직접 그린 것이고, 국기는 flag-icons(MIT, flags/LICENSE.txt)입니다.
 (function (g) {
   const INK = "#17130f", WHITE = "#fff";
