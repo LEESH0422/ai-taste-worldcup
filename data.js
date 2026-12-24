@@ -484,7 +484,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "ALPHA DRIVE ONE",
+       "name": "알파드라이브원",
        "rank": 16,
        "votes": {
         "openai/gpt-6-luna": [
@@ -2338,7 +2338,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "똑닮은딸",
+       "name": "똑 닮은 딸",
        "rank": 10,
        "votes": {
         "openai/gpt-6-luna": [
@@ -2398,7 +2398,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "최강의 영지 설계사",
+       "name": "역대급 영지 설계사",
        "rank": 12,
        "votes": {
         "openai/gpt-6-luna": [

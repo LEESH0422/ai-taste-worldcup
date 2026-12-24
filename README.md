@@ -15,11 +15,11 @@
 1. https://www.genrank.com/api-key 에서 키를 발급받습니다.
 2. `.env.example`을 `.env`로 복사하고 키를 넣습니다.
 3. `node scripts/fetch-data.mjs`를 실행합니다.
-4. 출력된 카테고리와 후보가 맞는지 봅니다. 다르면 `--list`로 key를 찾아 `topics.json`의 `"search"`를 `"key"`로 바꿉니다.
+4. 출력된 카테고리와 후보가 맞는지 봅니다. 다르면 `node scripts/fetch-data.mjs --list`로 key를 찾아 `topics.json`의 `"key"`를 고칩니다.
 
 주제마다 `"exclude"`에 뺄 후보를, `"rename"`에 화면에 보일 이름을 적을 수 있습니다. 뺀 자리는 다음 순위 후보가 채웁니다.
 
-매주 일요일 측정이 끝난 뒤 3번을 다시 실행합니다. 지난 주 순위도 남겨 두어 공유된 링크의 결과가 바뀌지 않습니다.
+매주 일요일 측정이 끝난 뒤 3번을 다시 실행합니다. 지난주 순위도 남겨 두어 공유된 링크의 결과가 바뀌지 않습니다.
 
 ## 친구와 비교
 

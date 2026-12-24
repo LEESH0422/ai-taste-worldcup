@@ -1,11 +1,11 @@
 {
   "language": "ko",
   "topics": [
-    { "key": "content-music-kpop", "title": "K-Pop", "rename": { "Jennie": "제니", "Big Bang": "빅뱅", "TWICE": "트와이스", "aespa": "에스파" } },
+    { "key": "content-music-kpop", "title": "K-Pop", "rename": { "Jennie": "제니", "Big Bang": "빅뱅", "TWICE": "트와이스", "aespa": "에스파", "ALPHA DRIVE ONE (인물)": "알파드라이브원", "ALPHA DRIVE ONE": "알파드라이브원" } },
     { "key": "content-tv-kdramas", "title": "K-드라마", "exclude": ["넷플릭스", "TVING", "티빙", "Wavve"], "rename": { "지금 이 순간을 살아요 (When Life Gives You Tangerines)": "폭싹 속았수다" } },
     { "key": "content-film-korean", "title": "한국 영화" },
     { "key": "content-tv-reality", "title": "예능", "exclude": ["넷플릭스", "TVING", "티빙", "Wavve"], "rename": { "The Traitors": "더 트레이터스", "Bloody Game": "피의 게임", "더 지니어스 시리즈": "더 지니어스" } },
-    { "key": "content-webtoons", "title": "웹툰", "exclude": ["네이버웹툰", "네이버 웹툰", "카카오웹툰", "카카오페이지"] },
+    { "key": "content-webtoons", "title": "웹툰", "exclude": ["네이버웹툰", "네이버 웹툰", "카카오웹툰", "카카오페이지"], "rename": { "최강의 영지 설계사": "역대급 영지 설계사", "똑닮은딸": "똑 닮은 딸" } },
     { "key": "places-travel-countries", "title": "여행 갈 나라" }
   ]
 }
