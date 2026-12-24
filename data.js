@@ -484,23 +484,23 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "알파드라이브원",
-       "rank": 16,
+       "name": "뉴진스",
+       "rank": 28,
        "votes": {
         "openai/gpt-6-luna": [
-         3,
+         0,
          32
         ],
         "serpapi/naver-ai-overview": [
-         4,
+         8,
          32
         ],
         "anthropic/claude-haiku-5.5": [
-         5,
+         4,
          32
         ],
         "google/gemini-3.5-flash-lite": [
-         4,
+         3,
          32
         ],
         "serpapi/google-ai-overview": [
@@ -508,7 +508,7 @@ window.WORLDCUP = {
          32
         ],
         "serpapi/naver-ai-mode": [
-         4,
+         0,
          32
         ]
        }
