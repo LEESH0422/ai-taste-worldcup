@@ -58,7 +58,7 @@ h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .duel button:nth-child(1) .icon{left:-9%;rotate:-14deg}.duel button:nth-child(2) .icon{right:-9%;rotate:14deg}
 .flag{position:relative;display:block;width:min(46%,34vh);aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 0 0 5px #fff}
 .duel button:focus-visible{outline-offset:-10px}
-.duel .win{flex-grow:6}.duel .lose{opacity:0;padding:0}
+.duel .win{flex-grow:1}.duel .lose{flex-grow:0;opacity:0;padding:0!important}.duel:has(.win){gap:0}
 .vs{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:#fff;font-weight:900;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;pointer-events:none}
 .react{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:clamp(20px,3.4vmin,30px);font-weight:800;letter-spacing:-.02em;color:var(--k);pointer-events:none;animation:pop .2s .12s both}
 .react b{background:var(--k);color:var(--c);padding:.45em .9em;border-radius:99px;text-align:center}
@@ -72,12 +72,17 @@ h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .photo .flag{width:clamp(44px,9vmin,72px);box-shadow:0 0 0 3px #fff}
 .photo small{display:block;font-size:clamp(16px,.32em,28px);font-weight:600;letter-spacing:-.02em;margin-top:.35em}
 .photo .react{text-shadow:none;bottom:4%;z-index:3}
-/* 주제별 첫 화면 */
-.topic h1{font-size:clamp(46px,12vw,92px)}.topic>p{font-size:19px;margin:18px 0 26px}
+/* 주제별 첫 화면과 친구 초대 화면 */
+.hero{background:var(--c);position:relative;overflow:hidden}.hero .page{position:relative;padding-bottom:clamp(28px,6vh,56px)}
+.hero h1{font-size:clamp(46px,12vw,92px)}.hero p{font-size:19px;font-weight:600;margin:18px 0 26px;max-width:26em;text-wrap:balance}
+#app>.hero:only-child{flex:1}
+.hero>.icon{position:absolute;width:clamp(210px,38vw,460px);right:max(-40px,calc(50% - 560px));bottom:-14%;rotate:12deg;opacity:.16}
+.hero .act .sub,.hero .act a{background:#fff;box-shadow:none;border-radius:12px;text-decoration:none;padding:14px 22px}
+.topic{padding-top:0}
 .topic h2,.finds h2{font-size:22px;font-weight:800;margin:44px 0 8px}
 .rank{list-style:none;padding:0;columns:2;column-gap:28px}.rank li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
-.rank b{flex:none;width:1.8em;color:var(--ai);font-variant-numeric:tabular-nums}
-.act a{font-weight:700;color:var(--ink);padding:14px 6px}
+.rank b{flex:none;width:2.4em;color:var(--ai);font-variant-numeric:tabular-nums}
+.act a{font-weight:700;color:var(--ink)}
 .finds p{font-size:19px;padding:12px 0;border-bottom:1px solid var(--rule)}.finds b{display:block;font-size:clamp(23px,5.6vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
 .src{font-size:15px;color:var(--mute);margin-top:14px}.src a{color:var(--ai);font-weight:700}
 /* 결과 */
@@ -88,38 +93,39 @@ h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .two b{font-size:clamp(23px,6vw,38px);font-weight:900;letter-spacing:-.04em;line-height:1.15;margin:4px 0 16px;overflow-wrap:anywhere}
 .two span:last-child{margin-top:auto;font-weight:700}
 .two .icon,.two .flag{width:52px;height:auto;margin-bottom:14px}.two .flag{box-shadow:0 0 0 3px #fff}
-.two .mine{background:var(--c);color:var(--k)}
+.two.one{grid-template-columns:1fr}.two .mine{background:var(--c);color:var(--k)}
 .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .act button{background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:12px}
 .act .sub{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .pal{background:#ff9ecb;border-radius:14px;padding:18px 20px;margin:0 0 26px}
 .pal b{display:block;font-size:clamp(23px,5.6vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-bottom:6px}
-.invite .icon{width:96px;height:96px;margin-bottom:24px}.invite h1{font-size:clamp(40px,10.5vw,76px)}.invite p{font-size:19px;margin:18px 0 28px}
-.res h2{font-size:22px;font-weight:800;margin:44px 0 8px}
+.invite h1{font-size:clamp(40px,10.5vw,76px)}
+.res h2{font-size:22px;font-weight:800;margin:44px 0 8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .res h1 small{display:block;font-size:.42em;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
 .res h1{color:var(--ai);overflow-wrap:anywhere}.res h1 small{color:var(--ink)}
 .lead{font-size:19px;font-weight:600;margin:14px 0 22px}
 .bars{margin-bottom:26px}.bars>div{display:grid;grid-template-columns:minmax(6em,11em) 1fr 3.2em;gap:12px;align-items:center;padding:6px 0}
 .bars>div>div{height:18px;background:var(--rule);border-radius:9px;overflow:hidden}.bars i{display:block;height:100%;background:#9a938b}
-.bars .on{font-weight:800}.bars .on i{background:var(--ai)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-select{font:inherit;font-size:17px;color:var(--ai);font-weight:700;padding:6px 10px;border:2px solid var(--ai);border-radius:10px;background:#fff;max-width:100%;margin-left:6px}
+.bars .on{font-weight:800}.bars .on i{background:var(--ai)}.bars b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+select{font:inherit;font-size:17px;color:var(--ai);font-weight:700;padding:6px 10px;min-height:44px;border:2px solid var(--ai);border-radius:10px;background:#fff;max-width:100%}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{font-size:14px;color:var(--mute);font-weight:500}
 th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
-td:first-child{font-weight:700}td:nth-child(2),td.na{color:var(--mute)}td.same{color:var(--ai);font-weight:800}
+th:first-child,td:first-child{padding-left:0}td:first-child{font-weight:700}td:nth-child(2),td.na{color:var(--mute)}td.same{color:var(--ai);font-weight:800}
 .note{color:var(--mute);font-size:14px;margin-top:16px}
-footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{color:inherit}footer span+a{margin-left:14px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{color:inherit;display:inline-block;padding:6px 0}footer span+a{margin-left:14px;white-space:nowrap}
 @media(hover:hover){.duel button:hover{filter:brightness(1.05)}.cats a:hover{filter:brightness(1.05)}}
-@media(max-width:640px){.bars>div{grid-template-columns:7.5em 1fr 3em}.duel{flex-direction:column}.duel .icon{width:44%;bottom:-14%}.duel .photo{padding-bottom:24px}.duel .photo:first-child{padding-bottom:42px}.duel .photo.win{padding-bottom:112px}.photo .react{font-size:17px;gap:6px}.flag{width:min(38%,17vh)}.cats{grid-template-columns:1fr 1fr}.cats a{font-size:22px;padding:16px;gap:16px}.cats .icon{width:46px;height:46px}}
+@media(max-width:640px){.bars>div{grid-template-columns:7.5em 1fr 3.3em}.duel{flex-direction:column}.duel .icon{width:44%;bottom:-14%}.duel .photo{padding-bottom:24px}.duel .photo:first-child{padding-bottom:42px}.duel .photo.win{padding-bottom:112px}.photo .react{font-size:17px;gap:6px}.flag{width:min(38%,17vh)}.cats{grid-template-columns:1fr 1fr}.cats a{font-size:22px;padding:16px;gap:16px}.cats .icon{width:46px;height:46px}}
+@media(max-height:480px){.home h1,.hero h1{font-size:54px}.duel .win:not(.photo){padding-bottom:104px}.duel .photo.win{padding-bottom:96px}.react{bottom:12px;font-size:17px;gap:8px}.duel .win .flag{width:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-topic="places-travel-countries">
 <div id="demo" hidden>예시 데이터입니다. AI와 순위는 모두 가짜예요.</div>
 <!--main: scripts/build-pages.mjs가 채웁니다-->
-<main id="app"><div class="page topic"><h1>여행 갈 나라<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI 6개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
-<div class="act"><button data-start="places-travel-countries">시작하기</button><a href="./">다른 주제</a></div>
-<h2>AI가 많이 추천한 후보 16</h2>
+<main id="app"><div class="hero" style="--c:#b9a5ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 2c5 0 8 7 8 14v20l38 24v10L58 58v20l12 10v8l-20-6-20 6v-8l12-10V58L4 70V60l38-24V16c0-7 3-14 8-14Z"/></svg><div class="page"><h1>여행 갈 나라<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI 6개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
+<div class="act"><button data-start="places-travel-countries">시작하기</button><a href="./">다른 주제</a></div></div></div>
+<div class="page topic"><h2>AI가 많이 추천한 후보 16</h2>
 <ol class="rank">
 <li><b>1위</b>일본</li>
 <li><b>2위</b>베트남</li>
@@ -240,7 +246,8 @@ function result(s, mine) {
     v.all.length && el("div", { className: "bars" }, ...v.all.map((m) => { const i = el("i"); i.style.width = 100 * ratio(m) + "%"; return el("div", { className: v.best.includes(m) ? "on" : "" }, el("span", {}, m.name), el("div", {}, i), el("b", {}, `${m.same}/${m.compared}`)); })),
     el("div", { className: "act" }, mine && el("button", { onclick: (e) => share(e.target, s, v) }, "친구와 비교하기"),
       mine && el("button", { className: "sub", onclick: () => save(s, v) }, "이미지 저장"), again, el("button", { className: "sub", onclick: others }, "다른 주제")),
-    el("div", { className: "two" },
+    s.winner === 0 ? el("div", { className: "two one" }, paint(el("div", { className: "mine" }, mark(0), el("span", {}, `${my} 1위이자 AI 종합 1위`), el("b", {}, items[0].name), el("span", {}, "1위가 똑같아요")), 0))
+    : el("div", { className: "two" },
       paint(el("div", { className: "mine" }, mark(s.winner), el("span", {}, `${my} 1위`), el("b", {}, items[s.winner].name), el("span", {}, `AI 종합 ${items[s.winner].rank}위`)), s.winner),
       el("div", {}, mark(0), el("span", {}, "AI 종합 1위"), el("b", {}, items[0].name), el("span", {}, `${my} 대진 ${Game.stage(s.reached[0])}`))),
     el("p", { className: "src" }, ...source(topic, week)),
@@ -289,8 +296,9 @@ function route() {
 // 공유 링크를 처음 연 화면. 친구의 선택은 미리 보여주지 않음
 function invite() {
   const vs = { week, seed, picks }, h = el("h1", { tabIndex: -1 }, "친구와", el("br"), "얼마나 비슷할까?");
-  show("invite", Art.icon(topic.key), h, el("p", {}, `친구가 ${topic.title} 월드컵을 했어요. 같은 대진으로 15번 고르면 친구와 비교해 드려요.`),
-    el("div", { className: "act" }, el("button", { onclick: () => start(topic, vs) }, "같은 대진으로 시작"), el("button", { className: "sub", onclick: () => result(Game.play(seed, picks), false) }, "친구 결과만 보기")));
+  const hero = el("div", { className: "hero" }, Art.icon(topic.key), el("div", { className: "page invite" }, h, el("p", {}, `친구가 ${topic.title} 월드컵을 했어요. 같은 대진으로 15번 고르면 친구와 비교해 드려요.`),
+    el("div", { className: "act" }, el("button", { onclick: () => start(topic, vs) }, "같은 대진으로 시작"), el("button", { className: "sub", onclick: () => result(Game.play(seed, picks), false) }, "친구 결과만 보기"))));
+  hero.style.setProperty("--c", Art.COLORS[D.topics.indexOf(topic) % 8]); show("", hero);
 }
 addEventListener("hashchange", route); route();
 </script>

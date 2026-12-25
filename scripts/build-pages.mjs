@@ -34,18 +34,18 @@ index = put(index, "head", head({ title: "AI 취향 월드컵", text: "둘 중 �
 index = put(index, "main", home);
 fs.writeFileSync(at("index.html"), index);
 
-for (const t of topics) {
+for (const [n, t] of topics.entries()) {
   const slug = Art.slug(t.key), week = Object.keys(t.editions).sort().at(-1), e = t.editions[week], d = Game.split(e);
-  const n = e.models.length, rate = (x) => `${x.name} ${x.v[1]}번 중 ${x.v[0]}번`;
-  const main = `<main id="app"><div class="page topic"><h1>${esc(t.title)}<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI ${n}개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
-<div class="act"><button data-start="${esc(t.key)}">시작하기</button><a href="./">다른 주제</a></div>
-<h2>AI가 많이 추천한 후보 16</h2>
+  const ais = e.models.length, rate = (x) => `${x.name} ${x.v[1]}번 중 ${x.v[0]}번`;
+  const main = `<main id="app"><div class="hero" style="--c:${Art.COLORS[n % 8]}">${icon(t.key)}<div class="page"><h1>${esc(t.title)}<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI ${ais}개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
+<div class="act"><button data-start="${esc(t.key)}">시작하기</button><a href="./">다른 주제</a></div></div></div>
+<div class="page topic"><h2>AI가 많이 추천한 후보 16</h2>
 <ol class="rank">
 ${e.items.map((i) => `<li><b>${i.rank}위</b>${esc(i.name)}</li>`).join("\n")}
 </ol>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/${encodeURIComponent(t.key)}">GenRank.com ${esc(t.title)} 순위</a> (${week} 측정 주)</p>
 ${d ? `<div class="finds"><h2>AI끼리 의견이 크게 갈린 후보</h2><p><b>${esc(d.name)}</b>추천 답변에서 언급한 횟수가 ${esc(rate(d.most))}, ${esc(rate(d.least))}으로 달라요.</p></div>` : ""}</div></main>`;
-  let page = put(index, "head", head({ title: `${t.title} 월드컵, 나랑 취향이 비슷한 AI는?`, text: `${e.items.slice(0, 3).map((i) => i.name).join(", ")} 등 ${t.title} 후보 16개 중 하나씩 고르고, AI ${n}개와 취향을 비교해 보세요.`, url: `${SITE}${slug}/`, image: slug, base: "../" }));
+  let page = put(index, "head", head({ title: `${t.title} 월드컵, 나랑 취향이 비슷한 AI는?`, text: `${e.items.slice(0, 3).map((i) => i.name).join(", ")} 등 ${t.title} 후보 16개 중 하나씩 고르고, AI ${ais}개와 취향을 비교해 보세요.`, url: `${SITE}${slug}/`, image: slug, base: "../" }));
   page = put(page, "main", main).replace("<body>", `<body data-topic="${esc(t.key)}">`).replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- scripts/build-pages.mjs가 만든 파일입니다. index.html을 고치세요. -->\n');
   fs.mkdirSync(at(slug), { recursive: true });
   fs.writeFileSync(at(slug, "index.html"), page);
