@@ -33,7 +33,7 @@ const find = (t) => t.key ? cats.find((c) => c.key === t.key) : cats.filter((c) 
   .sort((a, b) => (b.name_ko === t.search) - (a.name_ko === t.search) || b.level - a.level || b.questions - a.questions)[0];
 // 측정이 끝난 주만 사용
 const runs = (await get("/runs")).runs.filter((r) => r.scope === "national");
-if (runs.some((r) => r.status === "running")) { console.error("지금 새 순위를 측정하는 중입니다. 끝난 뒤 다시 실행해 주세요."); process.exit(1); }
+if (runs.some((r) => r.status === "running")) { console.log("지금 새 순위를 측정하는 중입니다. 끝난 뒤 다시 실행해 주세요."); process.exit(0); }
 const week = runs.filter((r) => r.status === "completed").map((r) => r.week_start).sort().at(-1);
 if (!week) { console.error("측정이 끝난 주가 없습니다."); process.exit(1); }
 // 예전 주도 남겨 이미 공유된 링크가 같은 결과를 보여주게 함
