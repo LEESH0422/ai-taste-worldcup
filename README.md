@@ -21,6 +21,14 @@
 
 매주 일요일 측정이 끝난 뒤 3번을 다시 실행합니다. 지난주 순위도 남겨 두어 공유된 링크의 결과가 바뀌지 않습니다.
 
+## 주제별 페이지
+
+`kpop/`, `kdrama/`, `korean-movie/`, `variety/`, `webtoon/`, `travel/`은 `node scripts/build-pages.mjs`가 `index.html`과 `data.js`로 만듭니다. 순위를 새로 받으면 자동으로 다시 만들어집니다. 화면을 고칠 때는 `index.html`만 고치고 이 명령을 실행하세요. 폴더 이름은 `art.js`의 `SLUGS`, 공유 이미지는 `og/`에 있습니다. 다른 주소에 배포하면 `SITE_URL` 환경 변수로 주소를 바꿉니다.
+
+## 쓴 API
+
+GenRank.com API v2의 `/categories`, `/runs`, `/categories/{key}/matrix`(AI별 언급 횟수), `/entities/search`(순위 밖 후보 찾기)를 씁니다.
+
 ## 친구와 비교
 
 결과 링크를 받은 사람은 같은 측정 주, 같은 대진으로 게임합니다. 고른 결과에 따라 뒤 경기의 상대가 달라지므로, 더 높은 라운드까지 올린 후보를 친구의 선택으로 보고 비교합니다. 서버 없이 링크에 선택 기록만 담습니다.
@@ -37,4 +45,4 @@ GitHub Pages 등에 폴더를 그대로 올리면 됩니다. API 키는 `.env`�
 - [기획 검토와 점수 계산](REVIEW.md)
 - [개발 로드맵](ROADMAP.md)
 
-Source: GenRank.com
+출처: GenRank.com

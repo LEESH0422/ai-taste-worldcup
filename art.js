@@ -17,8 +17,11 @@
     star: "M50 4l14 30 33 4-24 23 6 33-29-16-29 16 6-33L3 38l33-4Z",
   };
   const TOPICS = { "content-music-kpop": "lightstick", "content-tv-kdramas": "tv", "content-film-korean": "clapper", "content-tv-reality": "mic", "content-webtoons": "bubble", "places-travel-countries": "plane" };
+  // 주제별 페이지의 폴더 이름. 없으면 GenRank 카테고리 key를 그대로 씁니다
+  const SLUGS = { "content-music-kpop": "kpop", "content-tv-kdramas": "kdrama", "content-film-korean": "korean-movie", "content-tv-reality": "variety", "content-webtoons": "webtoon", "places-travel-countries": "travel" };
   const FLAGS = Object.fromEntries("일본:jp 베트남:vn 태국:th 대만:tw 이탈리아:it 몰디브:mv 싱가포르:sg 스페인:es 필리핀:ph 인도네시아:id 말레이시아:my 스위스:ch 뉴질랜드:nz 튀르키예:tr 터키:tr 포르투갈:pt 이집트:eg 대한민국:kr 한국:kr 미국:us 프랑스:fr 영국:gb 독일:de 호주:au 오스트레일리아:au 캐나다:ca 중국:cn 홍콩:hk 마카오:mo 몽골:mn 라오스:la 캄보디아:kh 미얀마:mm 인도:in 네팔:np 스리랑카:lk 부탄:bt 우즈베키스탄:uz 카자흐스탄:kz 아랍에미리트:ae 카타르:qa 요르단:jo 이스라엘:il 모로코:ma 튀니지:tn 케냐:ke 탄자니아:tz 남아프리카공화국:za 마다가스카르:mg 모리셔스:mu 세이셸:sc 그리스:gr 크로아티아:hr 슬로베니아:si 체코:cz 오스트리아:at 헝가리:hu 폴란드:pl 네덜란드:nl 벨기에:be 덴마크:dk 노르웨이:no 스웨덴:se 핀란드:fi 아이슬란드:is 아일랜드:ie 조지아:ge 몰타:mt 멕시코:mx 쿠바:cu 페루:pe 볼리비아:bo 칠레:cl 아르헨티나:ar 브라질:br 콜롬비아:co 코스타리카:cr 피지:fj 팔라우:pw 괌:gu".split(" ").map((x) => x.split(":")));
   const style = (i) => ({ color: COLORS[i % 16], ink: i % 16 < 8 ? INK : WHITE, pattern: PATTERNS[i % 5] });
+  const slug = (key) => SLUGS[key] ?? key;
   const iconPath = (key) => ICONS[TOPICS[key] ?? "star"];
   const flag = (key, name) => key === "places-travel-countries" && Object.hasOwn(FLAGS, name) ? `flags/${FLAGS[name]}.svg` : null;
   function icon(key) {
@@ -26,5 +29,5 @@
     s.setAttribute("viewBox", "0 0 100 100"); s.setAttribute("class", "icon"); s.setAttribute("aria-hidden", "true");
     p.setAttribute("d", iconPath(key)); p.setAttribute("fill", "currentColor"); p.setAttribute("fill-rule", "evenodd"); s.append(p); return s;
   }
-  g.Art = { COLORS, style, icon, iconPath, flag };
+  g.Art = { COLORS, slug, style, icon, iconPath, flag };
 })(globalThis);

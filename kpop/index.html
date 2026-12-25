@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- scripts/build-pages.mjs가 만든 파일입니다. index.html을 고치세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--head: scripts/build-pages.mjs가 채웁니다-->
+<base href="../">
+<title>K-Pop 월드컵, 나랑 취향이 비슷한 AI는?</title>
+<meta name="description" content="방탄소년단, 블랙핑크, 스트레이 키즈 등 K-Pop 후보 16개 중 하나씩 고르고, AI 6개와 취향을 비교해 보세요.">
+<link rel="canonical" href="https://leesh0422.github.io/ai-taste-worldcup/kpop/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="K-Pop 월드컵, 나랑 취향이 비슷한 AI는?">
+<meta property="og:description" content="방탄소년단, 블랙핑크, 스트레이 키즈 등 K-Pop 후보 16개 중 하나씩 고르고, AI 6개와 취향을 비교해 보세요.">
+<meta property="og:url" content="https://leesh0422.github.io/ai-taste-worldcup/kpop/">
+<meta property="og:image" content="https://leesh0422.github.io/ai-taste-worldcup/og/kpop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/head-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#17130f;--me:#ffc92e;--b:#ff8161;--ai:#2743e3;--mute:#6a625a;--rule:#e4dfd8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{color:var(--ink);background:#fff;font:500 17px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;display:flex;flex-direction:column}
+#app{flex:1 0 auto;display:flex;flex-direction:column}
+#app:has(.duel){flex:1 1 0;min-height:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ai);outline-offset:3px}
+h1:focus{outline:none}
+h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
+#demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
+.page{width:min(760px,100%);margin:0 auto;padding:clamp(28px,7vh,72px) 20px 40px}
+/* 시작 */
+.home h1{font-size:clamp(46px,12vw,92px)}
+.home p{font-size:19px;margin:18px 0 32px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cats a{text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:22px;background:var(--c);font-size:24px;font-weight:800;line-height:1.2;padding:18px;border-radius:14px;text-align:left}
+.cats .icon{width:58px;height:58px}
+/* 대결 */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 14px;min-height:58px}
+.top strong{font-size:22px;font-weight:900}.top strong span{font-weight:500;color:var(--mute);font-size:16px;margin-left:8px}
+.top button{justify-self:start;padding:8px 6px;color:var(--mute)}.top button:disabled{visibility:hidden}
+.top em{justify-self:end;font-style:normal;color:var(--mute);font-size:15px}
+.prog{height:6px;background:var(--rule)}.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.duel{flex:1;display:flex;gap:6px;position:relative;min-height:0}
+.duel button{flex:1 1 0;min-width:0;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;position:relative;overflow:hidden;background:var(--c);color:var(--k);font-weight:900;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere;transition:flex-grow .3s,opacity .3s}
+.duel button>span{position:relative}
+.duel button::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.09;mask:var(--m)}
+.dots{--m:radial-gradient(circle,#000 9px,transparent 10px) 0 0/44px 44px}
+.stripes{--m:repeating-linear-gradient(45deg,#000 0 14px,transparent 14px 40px)}
+.checks{--m:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0) 0 0/72px 72px}
+.waves{--m:radial-gradient(circle at 50% 100%,transparent 17px,#000 18px 27px,transparent 28px) 0 0/56px 28px}
+.rings{--m:radial-gradient(circle,transparent 15px,#000 16px 23px,transparent 24px) 0 0/64px 64px}
+.duel .icon{position:absolute;width:min(52%,50vh);bottom:-9%;opacity:.2}
+.duel button:nth-child(1) .icon{left:-9%;rotate:-14deg}.duel button:nth-child(2) .icon{right:-9%;rotate:14deg}
+.flag{position:relative;display:block;width:min(46%,34vh);aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 0 0 5px #fff}
+.duel button:focus-visible{outline-offset:-10px}
+.duel .win{flex-grow:6}.duel .lose{opacity:0;padding:0}
+.vs{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--ink);color:#fff;font-weight:900;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.react{position:absolute;left:0;right:0;bottom:9%;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:clamp(20px,3.4vmin,30px);font-weight:800;letter-spacing:-.02em;color:var(--k);pointer-events:none;animation:pop .2s .12s both}
+.react b{background:var(--k);color:var(--c);padding:.45em .9em;border-radius:99px;text-align:center}
+.react i{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid var(--k);margin:0 4px}.react i.y{background:var(--k)}
+@keyframes pop{from{opacity:0;translate:0 12px}}
+.duel .photo::before{z-index:1;opacity:1;background:linear-gradient(#0000 35%,#000000b8);mask:none}
+.duel .photo{justify-content:flex-end;padding-bottom:7vh;text-shadow:0 2px 18px #0009}
+.duel .photo.win{padding-bottom:max(130px,21vh)}
+.duel .photo>span,.duel .photo .flag{z-index:2}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .flag{width:clamp(44px,9vmin,72px);box-shadow:0 0 0 3px #fff}
+.photo small{display:block;font-size:clamp(16px,.32em,28px);font-weight:600;letter-spacing:-.02em;margin-top:.35em}
+.photo .react{text-shadow:none;bottom:4%;z-index:3}
+/* 주제별 첫 화면 */
+.topic h1{font-size:clamp(46px,12vw,92px)}.topic>p{font-size:19px;margin:18px 0 26px}
+.topic h2,.finds h2{font-size:22px;font-weight:800;margin:44px 0 8px}
+.rank{list-style:none;padding:0;columns:2;column-gap:28px}.rank li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.rank b{flex:none;width:1.8em;color:var(--ai);font-variant-numeric:tabular-nums}
+.act a{font-weight:700;color:var(--ink);padding:14px 6px}
+.finds p{font-size:19px;padding:12px 0;border-bottom:1px solid var(--rule)}.finds b{display:block;font-size:clamp(23px,5.6vw,30px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+.src{font-size:15px;color:var(--mute);margin-top:14px}.src a{color:var(--ai);font-weight:700}
+/* 결과 */
+.res h1{font-size:clamp(42px,11.5vw,84px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.two div{padding:18px;border-radius:14px;background:var(--me);display:flex;flex-direction:column;min-width:0}
+.two div+div{background:var(--ai);color:#fff}
+.two b{font-size:clamp(23px,6vw,38px);font-weight:900;letter-spacing:-.04em;line-height:1.15;margin:4px 0 16px;overflow-wrap:anywhere}
+.two span:last-child{margin-top:auto;font-weight:700}
+.two .icon,.two .flag{width:52px;height:auto;margin-bottom:14px}.two .flag{box-shadow:0 0 0 3px #fff}
+.two .mine{background:var(--c);color:var(--k)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.act button{background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:12px}
+.act .sub{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pal{background:#ff9ecb;border-radius:14px;padding:18px 20px;margin:0 0 26px}
+.pal b{display:block;font-size:clamp(23px,5.6vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-bottom:6px}
+.invite .icon{width:96px;height:96px;margin-bottom:24px}.invite h1{font-size:clamp(40px,10.5vw,76px)}.invite p{font-size:19px;margin:18px 0 28px}
+.res h2{font-size:22px;font-weight:800;margin:44px 0 8px}
+.res h1 small{display:block;font-size:.42em;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.res h1{color:var(--ai);overflow-wrap:anywhere}.res h1 small{color:var(--ink)}
+.lead{font-size:19px;font-weight:600;margin:14px 0 22px}
+.bars{margin-bottom:26px}.bars>div{display:grid;grid-template-columns:minmax(6em,11em) 1fr 3.2em;gap:12px;align-items:center;padding:6px 0}
+.bars>div>div{height:18px;background:var(--rule);border-radius:9px;overflow:hidden}.bars i{display:block;height:100%;background:#9a938b}
+.bars .on{font-weight:800}.bars .on i{background:var(--ai)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+select{font:inherit;font-size:17px;color:var(--ai);font-weight:700;padding:6px 10px;border:2px solid var(--ai);border-radius:10px;background:#fff;max-width:100%;margin-left:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:14px;color:var(--mute);font-weight:500}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+td:first-child{font-weight:700}td:nth-child(2),td.na{color:var(--mute)}td.same{color:var(--ai);font-weight:800}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{color:inherit}footer span+a{margin-left:14px}
+@media(hover:hover){.duel button:hover{filter:brightness(1.05)}.cats a:hover{filter:brightness(1.05)}}
+@media(max-width:640px){.bars>div{grid-template-columns:7.5em 1fr 3em}.duel{flex-direction:column}.duel .icon{width:44%;bottom:-14%}.duel .photo{padding-bottom:24px}.duel .photo:first-child{padding-bottom:42px}.duel .photo.win{padding-bottom:112px}.photo .react{font-size:17px;gap:6px}.flag{width:min(38%,17vh)}.cats{grid-template-columns:1fr 1fr}.cats a{font-size:22px;padding:16px;gap:16px}.cats .icon{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-topic="content-music-kpop">
+<div id="demo" hidden>예시 데이터입니다. AI와 순위는 모두 가짜예요.</div>
+<!--main: scripts/build-pages.mjs가 채웁니다-->
+<main id="app"><div class="page topic"><h1>K-Pop<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI 6개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
+<div class="act"><button data-start="content-music-kpop">시작하기</button><a href="./">다른 주제</a></div>
+<h2>AI가 많이 추천한 후보 16</h2>
+<ol class="rank">
+<li><b>1위</b>방탄소년단</li>
+<li><b>2위</b>블랙핑크</li>
+<li><b>3위</b>스트레이 키즈</li>
+<li><b>4위</b>세븐틴</li>
+<li><b>5위</b>에스파</li>
+<li><b>6위</b>아이브</li>
+<li><b>7위</b>제니</li>
+<li><b>8위</b>H.O.T.</li>
+<li><b>9위</b>빅뱅</li>
+<li><b>10위</b>코르티스</li>
+<li><b>11위</b>리센느</li>
+<li><b>12위</b>정국</li>
+<li><b>13위</b>로제</li>
+<li><b>14위</b>트와이스</li>
+<li><b>15위</b>아이유</li>
+<li><b>28위</b>뉴진스</li>
+</ol>
+<p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-music-kpop">GenRank.com K-Pop 순위</a> (2026-12-20 측정 주)</p>
+<div class="finds"><h2>AI끼리 의견이 크게 갈린 후보</h2><p><b>스트레이 키즈</b>추천 답변에서 언급한 횟수가 Google AI Overviews 32번 중 17번, GPT-6 Luna 32번 중 5번으로 달라요.</p></div></div></main>
+<!--/main-->
+<footer><span id="src">출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a></span> <a href="credits.html">사진 출처</a></footer>
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="art.js"></script>
+<script src="photos.js"></script>
+<script>
+const D = window.WORLDCUP, app = document.getElementById("app");
+document.getElementById("demo").hidden = !D.demo;
+let topic, week, edition, items, seed, picks, friend = null, busy = false, skip = null; // friend: 비교할 친구의 선택 15개
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
+function show(cls, ...kids) { app.replaceChildren(cls ? el("div", { className: "page " + cls }, ...kids) : "", ...(cls ? [] : kids)); scrollTo(0, 0); }
+const here = location.pathname + location.search; // 주제별 페이지는 base가 상위 폴더라서 주소를 직접 붙임
+const clearHash = () => history.replaceState(null, "", here);
+const PAGE = D.topics.find((t) => t.key === document.body.dataset.topic), LANDING = app.innerHTML; // PAGE: 주제별 페이지의 주제
+const newest = (t) => Object.keys(t.editions).sort().at(-1);
+const rankUrl = (t) => "https://www.genrank.com/ko-kr/c/" + encodeURIComponent(t.key);
+const source = (t, w) => ["출처: ", el("a", { href: rankUrl(t) }, `GenRank.com ${t.title} 순위`), ` (${w} 측정 주)`];
+
+const paint = (n, i) => { const a = Art.style(i); n.style.setProperty("--c", a.color); n.style.setProperty("--k", a.ink); n.classList.add(a.pattern); return n; };
+const photo = (id) => topic.key === "places-travel-countries" && Object.hasOwn(PHOTOS, items[id].name) ? PHOTOS[items[id].name] : null;
+// 나라는 국기, 나머지는 주제 아이콘
+const mark = (id) => { const f = Art.flag(topic.key, items[id].name); return f ? el("img", { className: "flag", src: f, alt: "" }) : Art.icon(topic.key); };
+function home() {
+  clearHash(); app.innerHTML = LANDING; scrollTo(0, 0);
+  for (const a of app.querySelectorAll("[data-start]")) a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); start(D.topics.find((t) => t.key === a.dataset.start)); };
+}
+function setup(t, w, s, p, f) { topic = t; week = w; edition = t.editions[w]; items = edition.items; seed = s; picks = p; friend = f; document.getElementById("src").replaceChildren(...source(t, w)); }
+const others = () => PAGE ? location.href = location.protocol === "file:" ? "index.html" : "./" : home(); // 다른 주제 고르기
+// versus가 있으면 친구와 같은 주, 같은 대진으로 시작
+function start(t, versus) {
+  setup(t, versus ? versus.week : newest(t), versus ? versus.seed : crypto.getRandomValues(new Uint32Array(1))[0], [], versus ? versus.picks : null); clearHash();
+  items.forEach((i, id) => { for (const f of [Art.flag(t.key, i.name), photo(id)?.file]) if (f) new Image().src = f; }); // 국기와 사진 미리 받기
+  duel();
+}
+function duel(focus) {
+  const s = Game.play(seed, picks);
+  if (s.done) { history.replaceState({ mine: true }, "", here + "#" + new URLSearchParams({ c: topic.key, w: week, s: seed, p: picks.join(""), ...(friend && { f: friend.join("") }) })); return result(s, true); }
+  busy = false;
+  const name = s.size === 2 ? "결승" : s.size + "강";
+  const cards = s.pair.map((id, side) => {
+    const n = items[id].name, b = paint(el("button", { onclick: () => choose(side) }, mark(id), el("span", {}, n)), id);
+    const ph = photo(id);
+    if (ph) { // 관광지 사진 위에 흰 글자
+      const img = el("img", { className: "scene", src: ph.file, alt: "" }); img.style.objectPosition = ph.pos;
+      b.prepend(img); b.classList.add("photo"); b.style.setProperty("--k", "#fff"); b.style.setProperty("--c", "#17130f"); b.lastChild.append(el("small", {}, ph.place));
+    }
+    const longest = Math.max(...n.split(/\s+/).map((w) => w.length)); // 긴 후보명은 작게
+    b.style.fontSize = `clamp(26px, ${Math.min(15, 78 / Math.max(longest, n.length / 2))}vmin, 120px)`;
+    return b;
+  });
+  const bar = el("i"); bar.style.width = (100 * s.played) / 15 + "%";
+  const head = el("strong", {}, name, s.size > 2 && el("span", {}, `${s.index}/${s.size / 2}`)); head.setAttribute("aria-live", "polite");
+  show("", el("div", { className: "top" }, el("button", { onclick: () => { if (!busy) { picks.pop(); duel(); } }, disabled: !picks.length }, "이전"), head, el("em", {}, topic.title)),
+    el("div", { className: "prog" }, bar), el("div", { className: "duel" }, ...cards, el("div", { className: "vs", ariaHidden: "true" }, "VS")));
+  if (focus != null) cards[focus].focus({ preventScroll: true });
+}
+function choose(side) {
+  if (busy) return skip?.(); busy = true;
+  const kb = document.activeElement?.matches(":focus-visible") ? side : null;
+  const [a, b] = app.querySelectorAll(".duel button");
+  (side ? b : a).classList.add("win"); (side ? a : b).classList.add("lose"); app.querySelector(".vs").remove();
+  const { pair } = Game.play(seed, picks), win = side ? b : a, r = Game.reaction(edition, { w: pair[side], l: pair[1 - side] });
+  const say = !r.compared ? "AI도 못 고른 대결" : r.same === r.compared ? `AI ${r.compared}개${r.compared > 1 ? " 모두" : "도"} 같은 선택` : r.same ? `AI ${r.compared}개 중 ${r.same}개도 같은 선택` : `AI ${r.compared}개${r.compared > 1 ? " 모두" : "는"} 다른 선택`;
+  const box = el("div", { className: "react" }, r.compared && el("div", { ariaHidden: "true" }, ...Array.from({ length: r.compared }, (_, i) => el("i", { className: i < r.same ? "y" : "" }))), el("b", {}, say));
+  box.setAttribute("role", "status"); win.append(box);
+  const next = () => { clearTimeout(timer); skip = null; if (!win.isConnected) return; picks.push(side); duel(kb); };
+  const timer = setTimeout(next, 1100);
+  setTimeout(() => { if (busy && win.isConnected) skip = next; }, 350); // 연속 탭으로 건너뛰지 않게 잠깐 뒤부터 넘기기 허용
+}
+addEventListener("keydown", (e) => {
+  if (e.repeat || !app.querySelector(".duel")) return;
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); choose(0); }
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); choose(1); }
+});
+const names = (a) => a.map((m) => m.name).join(", ");
+const ratio = (m) => m.same / m.compared;
+function verdict(s) {
+  const all = Game.compare(edition, s.matches);
+  return { all, best: all.filter((m) => ratio(m) === ratio(all[0])), worst: all.filter((m) => ratio(m) === ratio(all.at(-1)) && ratio(m) !== ratio(all[0])) };
+}
+const count = (a) => a.map((m) => `${m.compared}경기 중 ${m.same}번 같은 선택`)[0];
+const headline = (s, v) => v.best.length ? `나랑 취향이 제일 비슷한 AI는 ${names(v.best)}! ${count(v.best)}` : `내 1위 ${items[s.winner].name}, AI 종합 ${items[s.winner].rank}위`;
+function result(s, mine) {
+  const my = mine ? "내" : "친구의", v = verdict(s);
+  const other = friend && Game.play(seed, friend), pal = other && Game.compareFriend(other.reached, s.matches), who = mine ? "친구" : "상대";
+  const h = el("h1", { tabIndex: -1 }, ...(v.best.length ? [el("small", {}, `${mine ? "나랑" : "친구랑"} 제일 비슷한 AI는`), names(v.best)] : [`${my} 1위는`, el("br"), `AI ${items[s.winner].rank}위`]));
+  const again = el("button", { className: mine ? "sub" : "", onclick: () => mine ? start(topic) : start(topic, { week, seed, picks }) }, mine ? "다시 하기" : "나도 해보기");
+  const pickedBy = (x, id) => { const p = id === "friend" ? Game.friendPick(other.reached, x) : Game.aiPick(items, id, x); return p === null ? "비교 불가" : p === x.w ? "같음" : items[p].name; };
+  const bouts = el("tbody"), sel = el("select", { ariaLabel: "비교할 대상", onchange: () => fill() }, other && el("option", { value: "friend" }, who), ...v.all.map((m) => el("option", { value: m.id }, m.name)));
+  const fill = () => bouts.replaceChildren(...s.matches.map((x) => { const t = pickedBy(x, sel.value); return el("tr", {}, el("td", {}, items[x.w].name), el("td", {}, items[x.l].name), el("td", { className: t === "같음" ? "same" : t === "비교 불가" ? "na" : "" }, t)); }));
+  if (sel.options.length) fill();
+  const head = (...a) => el("thead", {}, el("tr", {}, ...a.map((x) => el("th", { scope: "col" }, x))));
+  show("res", h,
+    v.best.length && el("p", { className: "lead" }, count(v.best) + (v.worst.length ? `. 제일 안 맞는 AI는 ${names(v.worst)}` : "")),
+    other && el("div", { className: "pal" }, el("b", {}, `${mine ? "친구와" : "둘이"} ${pal.compared}경기 중 ${pal.same}번 같은 선택`), `${who}의 1위는 ${items[other.winner].name}${other.winner === s.winner ? ". 1위가 같아요!" : ""}`),
+    v.all.length && el("div", { className: "bars" }, ...v.all.map((m) => { const i = el("i"); i.style.width = 100 * ratio(m) + "%"; return el("div", { className: v.best.includes(m) ? "on" : "" }, el("span", {}, m.name), el("div", {}, i), el("b", {}, `${m.same}/${m.compared}`)); })),
+    el("div", { className: "act" }, mine && el("button", { onclick: (e) => share(e.target, s, v) }, "친구와 비교하기"),
+      mine && el("button", { className: "sub", onclick: () => save(s, v) }, "이미지 저장"), again, el("button", { className: "sub", onclick: others }, "다른 주제")),
+    el("div", { className: "two" },
+      paint(el("div", { className: "mine" }, mark(s.winner), el("span", {}, `${my} 1위`), el("b", {}, items[s.winner].name), el("span", {}, `AI 종합 ${items[s.winner].rank}위`)), s.winner),
+      el("div", {}, mark(0), el("span", {}, "AI 종합 1위"), el("b", {}, items[0].name), el("span", {}, `${my} 대진 ${Game.stage(s.reached[0])}`))),
+    el("p", { className: "src" }, ...source(topic, week)),
+    finds(s, my),
+    sel.options.length > 0 && el("h2", {}, "경기별로 비교하기 ", sel),
+    sel.options.length > 0 && el("table", { className: "bouts" }, head(`${my} 선택`, "상대", "비교 대상의 선택"), bouts),
+    el("p", { className: "note" }, `AI가 두 후보 중 추천 답변에서 더 자주 언급한 쪽을 AI의 선택으로 봤어요. 언급 횟수가 같은 경기는 빼고 셌습니다. ${other ? `${who}는 더 높은 라운드까지 올린 후보를 고른 것으로 보고, 같은 라운드에서 떨어진 두 후보는 뺐어요. ` : ""}${week} 측정 주까지 최근 4주 데이터이며, 이 앱이 계산한 재미용 결과로 GenRank.com의 공식 지표가 아니에요.`));
+  h.focus({ preventScroll: true });
+}
+// AI끼리 갈린 후보와 AI 모두와 다르게 고른 후보
+function finds(s, my) {
+  const d = Game.split(edition), solo = Game.solo(edition, s.matches), rate = (x) => `${x.name} ${x.v[1]}번 중 ${x.v[0]}번`;
+  return (d || solo.length > 0) && el("section", { className: "finds" }, el("h2", {}, "이번 월드컵에서 찾은 것"),
+    solo.length > 0 && el("p", {}, el("b", {}, `${my} 선택만 달랐던 후보, ${items[solo[0].w].name}`), `${items[solo[0].l].name} 상대로 AI ${solo[0].compared}개가 모두 반대쪽을 골랐어요.${solo.length > 1 ? ` 이런 경기가 ${solo.length}번 있었어요.` : ""}`),
+    d && el("p", {}, el("b", {}, `AI끼리 의견이 크게 갈린 후보, ${d.name}`), `추천 답변에서 언급한 횟수가 ${rate(d.most)}, ${rate(d.least)}으로 달라요.`));
+}
+// 공유하는 주소는 주제별 페이지로 보내 미리보기에 주제 그림이 나오게 함
+const shareUrl = () => location.protocol === "file:" ? location.href : new URL(`${Art.slug(topic.key)}/${location.hash}`, document.baseURI).href;
+async function share(btn, s, v) {
+  const text = `[${topic.title} 월드컵] ${headline(s, v)}. 같은 대진으로 나와 비교해 보세요.`;
+  try {
+    if (navigator.share) return await navigator.share({ text, url: shareUrl() });
+    await navigator.clipboard.writeText(`${text}\n${shareUrl()}`); btn.textContent = "링크를 복사했어요";
+  } catch (e) { if (e.name !== "AbortError") prompt("아래 내용을 복사하세요", `${text} ${shareUrl()}`); }
+}
+async function save(s, v) {
+  await document.fonts.ready;
+  const c = el("canvas", { width: 1080, height: 1080 }), x = c.getContext("2d"), F = getComputedStyle(document.body).fontFamily;
+  const put = (t, py, size, color, w = 900) => { x.fillStyle = color; do x.font = `${w} ${size}px ${F}`; while (x.measureText(t).width > 960 && (size -= 4) > 24); x.fillText(t, 60, py); };
+  const my = Art.style(s.winner), ink = my.ink, ok = v.best.length;
+  x.fillStyle = "#2743e3"; x.fillRect(0, 0, 1080, 620); x.fillStyle = my.color; x.fillRect(0, 620, 1080, 460);
+  x.save(); x.globalAlpha = 0.2; x.fillStyle = ink; x.translate(720, 690); x.scale(4, 4); x.fill(new Path2D(Art.iconPath(topic.key)), "evenodd"); x.restore();
+  put(ok ? "나랑 취향이 제일 비슷한 AI는" : "AI 종합 1위", 130, 48, "#fff", 700); put(ok ? names(v.best) : items[0].name, 340, 170, "#fff"); put(ok ? count(v.best) : `내 대진 ${Game.stage(s.reached[0])}`, 500, 60, "#fff");
+  put(`${topic.title} 월드컵, 내 1위`, 710, 42, ink, 700); put(items[s.winner].name, 850, 120, ink); put(`AI 종합 ${items[s.winner].rank}위`, 940, 50, ink);
+  put(`출처: GenRank.com${D.demo ? "  |  예시 데이터" : ""}`, 1030, 30, ink, 500);
+  el("a", { href: c.toDataURL("image/png"), download: "ai-worldcup.png" }).click();
+}
+function route() {
+  const q = new URLSearchParams(location.hash.slice(1)), t = D.topics.find((t) => t.key === q.get("c"));
+  if (!t || !Object.hasOwn(t.editions, q.get("w")) || !/^[01]{15}$/.test(q.get("p")) || !/^\d{1,10}$/.test(q.get("s"))) return home();
+  const f = q.get("f"), list = (x) => [...x].map(Number);
+  setup(t, q.get("w"), Number(q.get("s")), list(q.get("p")), /^[01]{15}$/.test(f) ? list(f) : null);
+  const mine = Boolean(history.state?.mine); // 내 결과를 새로고침한 경우
+  if (mine || friend) result(Game.play(seed, picks), mine); else invite();
+}
+// 공유 링크를 처음 연 화면. 친구의 선택은 미리 보여주지 않음
+function invite() {
+  const vs = { week, seed, picks }, h = el("h1", { tabIndex: -1 }, "친구와", el("br"), "얼마나 비슷할까?");
+  show("invite", Art.icon(topic.key), h, el("p", {}, `친구가 ${topic.title} 월드컵을 했어요. 같은 대진으로 15번 고르면 친구와 비교해 드려요.`),
+    el("div", { className: "act" }, el("button", { onclick: () => start(topic, vs) }, "같은 대진으로 시작"), el("button", { className: "sub", onclick: () => result(Game.play(seed, picks), false) }, "친구 결과만 보기")));
+}
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>

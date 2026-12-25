@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "../game.js";
+const { Game } = globalThis;
 const { order, play, compare, reaction, compareFriend } = globalThis.Game;
 const items = [...Array(16).keys()].map((i) => ({ votes: { up: [16 - i, 20], down: [i, 20], flat: [3, 20], none: [0, 0] } }));
 const models = ["down", "flat", "none", "up"].map((id) => ({ id, name: id }));
@@ -36,4 +37,14 @@ test("친구 비교: 똑같이 고르면 15번 모두 같고, 첫 라운드를 �
     const b = play(s, p.map((x) => 1 - x)), c = compareFriend(a.reached, b.matches.slice(0, 8));
     assert.deepEqual(c, { compared: 8, same: 0 });
   }
+});
+test("갈린 후보: 언급 비율 차이가 가장 큰 후보를 찾고, 자료가 없는 AI는 뺀다", () => {
+  const d = Game.split({ models, items });
+  assert.equal(d.name, items[0].name); assert.equal(d.most.name, "up"); assert.equal(d.least.name, "down");
+  assert.equal(Game.split({ models: models.slice(1, 2), items }), null);
+});
+test("나만 고른 경기: AI 셋 이상이 모두 반대쪽을 고른 경기만 센다", () => {
+  const three = ["a", "b", "c"].map((id) => ({ id, name: id })), it = [0, 1].map((i) => ({ votes: { a: [i, 5], b: [i, 5], c: [i, 5] } }));
+  assert.equal(Game.solo({ models: three, items: it }, [{ w: 0, l: 1 }, { w: 1, l: 0 }]).length, 1);
+  assert.equal(Game.solo({ models: three.slice(1), items: it }, [{ w: 0, l: 1 }]).length, 0);
 });

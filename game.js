@@ -49,6 +49,19 @@
     const p = matches.map((x) => [friendPick(reached, x), x.w]).filter(([a]) => a !== null);
     return { compared: p.length, same: p.filter(([a, w]) => a === w).length };
   }
+  // AI마다 언급한 비율의 차이가 가장 큰 후보. 비율을 아는 AI가 둘보다 적으면 null
+  function split({ models, items }) {
+    let top = null;
+    for (const i of items) {
+      const r = models.map((m) => ({ name: m.name, v: i.votes[m.id] })).filter((x) => x.v && x.v[1] > 0).sort((a, b) => b.v[0] / b.v[1] - a.v[0] / a.v[1]);
+      if (r.length < 2) continue;
+      const most = r[0], least = r.at(-1), gap = most.v[0] / most.v[1] - least.v[0] / least.v[1];
+      if (gap > (top?.gap ?? 0)) top = { name: i.name, most, least, gap };
+    }
+    return top;
+  }
+  // 나만 고른 경기: 고를 수 있었던 AI가 셋 이상인데 모두 반대쪽을 고른 경기. AI가 많은 순
+  const solo = (edition, matches) => matches.map((x) => ({ ...x, ...reaction(edition, x) })).filter((x) => x.compared >= 3 && !x.same).sort((a, b) => b.compared - a.compared);
   const stage = (r) => ["16강 탈락", "8강 탈락", "4강 탈락", "준우승", "우승"][r];
-  g.Game = { N, MATCHES, order, play, stage, aiPick, compare, reaction, friendPick, compareFriend };
+  g.Game = { N, MATCHES, order, play, stage, aiPick, compare, reaction, friendPick, compareFriend, split, solo };
 })(globalThis);

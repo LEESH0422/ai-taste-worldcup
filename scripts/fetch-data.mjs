@@ -79,3 +79,6 @@ for (const t of cfg.topics) {
 if (!topics.length) { console.error("저장할 주제가 없습니다."); process.exit(1); }
 fs.writeFileSync(at("data.js"), `window.WORLDCUP = ${JSON.stringify({ demo: false, topics }, null, 1)};\n`);
 console.log(`저장 완료: ${week} 측정 주, 주제 ${topics.length}개`);
+
+// 새 순위를 첫 화면과 주제별 페이지에도 반영
+await import("./build-pages.mjs");
