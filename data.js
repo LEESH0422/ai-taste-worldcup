@@ -934,7 +934,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "ENHYPEN",
+       "name": "엔하이픈",
        "rank": 14,
        "votes": {
         "openai/gpt-6-luna": [
@@ -964,7 +964,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "NMIXX",
+       "name": "엔믹스",
        "rank": 15,
        "votes": {
         "openai/gpt-6-luna": [
@@ -1990,7 +1990,7 @@ window.WORLDCUP = {
        }
       },
       {
-       "name": "Flower of Evil",
+       "name": "악의 꽃",
        "rank": 16,
        "votes": {
         "openai/gpt-6-luna": [
