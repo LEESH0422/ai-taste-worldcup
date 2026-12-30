@@ -32,13 +32,13 @@ const source = (t, week) => `<p class="src">출처: <a href="https://www.genrank
 const firsts = (e) => { const c = new Map(); for (const x of Game.tops(e)) for (const n of x.names) c.set(n, [...(c.get(n) ?? []), x.ai]); return [...c].sort((a, b) => b[1].length - a[1].length); };
 const board = topics.map((t) => ({ t, ...latest(t) })).map((x) => ({ ...x, first: firsts(x.now) })).sort((a, b) => b.first.length - a.first.length);
 const fresh = ({ now, before }) => before ? Object.entries(Game.moves(now, before)).filter(([, m]) => m === null).map(([n]) => n) : [];
-const boardHtml = `<div class="week"><h2>이번 주, AI마다<br>1위가 이렇게 달라요</h2><p>같은 질문에 AI가 가장 자주 추천한 후보예요. 매주 새 측정이 나오면 바뀌어요.</p>
-${board.map((x) => `<section><h3><a href="${Art.slug(x.t.key)}/">${esc(x.t.title)}</a>, AI ${x.now.models.length}개가 꼽은 1위 ${x.first.length}가지</h3>
-<p>${x.first.map(([n, ais]) => `<b>${esc(n)}</b> (${esc(ais.join(", "))})`).join("<br>")}</p>${fresh(x).length ? `\n<p>지난주에는 없던 후보: ${esc(fresh(x).join(", "))}</p>` : ""}
+const boardHtml = `<div class="week"><h2>이번 주, AI마다<br>1위가 이렇게 달라요</h2><p>같은 질문에 AI가 가장 자주 추천한 후보예요. 횟수가 같은 공동 1위는 모두 적었어요.</p>
+${board.map((x) => `<section><h3><a href="${Art.slug(x.t.key)}/">${esc(x.t.title)}</a> 1위 후보 ${x.first.length}개</h3>
+<ul>${x.first.map(([n, ais]) => `<li><b>${esc(n)}</b><small>${esc(ais.join(", "))}</small></li>`).join("")}</ul>${fresh(x).length ? `\n<p class="src">1위와 별개로 이번 주 16강에 새로 들어온 후보: ${esc(fresh(x).join(", "))}</p>` : ""}
 ${source(x.t, x.week)}</section>`).join("\n")}</div>`;
 
 const home = `<main id="app"><div class="page home"><h1>나랑 취향이<br>비슷한 AI는?</h1><p>뭐 볼지, 어디 갈지 못 정했을 때 둘 중 하나만 15번 고르세요. 취향이 맞는 AI를 찾아 다음 후보를 추천해 드려요.</p><div class="cats">
-${topics.map((t, i) => `<a href="${Art.slug(t.key)}/" data-start="${esc(t.key)}" style="--c:${Art.COLORS[i % 8]}">${icon(t.key)}<span>${esc(t.title)}<small>이번 주 AI 1위 ${esc(latest(t).now.items[0].name)}</small></span></a>`).join("\n")}
+${topics.map((t, i) => `<a href="${Art.slug(t.key)}/" data-start="${esc(t.key)}" style="--c:${Art.COLORS[i % 8]}">${icon(t.key)}<span>${esc(t.title)}<small>AI 종합 1위 ${esc(latest(t).now.items[0].name)}</small></span></a>`).join("\n")}
 </div>
 ${boardHtml}</div></main>`;
 let index = fs.readFileSync(at("index.html"), "utf8");

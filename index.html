@@ -39,7 +39,7 @@ h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
 .cats a small{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;margin-top:4px;line-height:1.35}
 .sofar{background:var(--ai);color:#fff;border-radius:14px;padding:18px 20px;margin-top:10px}.sofar b{display:block;font-size:clamp(23px,5.6vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:2px 0}
 .week h2{font-size:clamp(28px,6.4vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1.15;margin:64px 0 10px}
-.week h3 a{color:inherit}.week h3{font-size:22px;font-weight:900;letter-spacing:-.03em}.week section{padding:18px 0;border-bottom:1px solid var(--rule)}.week section p{margin-top:4px}.week .src{margin-top:8px}
+.week h3 a{color:inherit}.week h3{font-size:22px;font-weight:900;letter-spacing:-.03em}.week section{padding:18px 0;border-bottom:1px solid var(--rule)}.week ul{list-style:none;padding:0;margin:10px 0 14px}.week li{padding:7px 0 7px 14px;border-left:4px solid var(--ai);margin-bottom:8px}.week li b{display:block;font-size:19px;font-weight:800;line-height:1.3}.week li small{display:block;font-size:14px;color:var(--mute);line-height:1.45}.week .src{margin-top:8px}
 /* 대결 */
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 14px;min-height:58px}
 .top strong{font-size:22px;font-weight:900}.top strong span{font-weight:500;color:var(--mute);font-size:16px;margin-left:8px}
@@ -127,35 +127,35 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{
 <body>
 <!--main: scripts/build-pages.mjs가 채웁니다-->
 <main id="app"><div class="page home"><h1>나랑 취향이<br>비슷한 AI는?</h1><p>뭐 볼지, 어디 갈지 못 정했을 때 둘 중 하나만 15번 고르세요. 취향이 맞는 AI를 찾아 다음 후보를 추천해 드려요.</p><div class="cats">
-<a href="kpop/" data-start="content-music-kpop" style="--c:#ffc92e"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 4a28 28 0 1 1 0 56a28 28 0 1 1 0-56ZM50 14l5.6 12 13 1.500-9.600 9 2.600 13L50 43l-11.600 6.500 2.600-13-9.600-9 13-1.500ZM39 63h22v7H39ZM43 73h14l-2 23H45Z"/></svg><span>K-Pop<small>이번 주 AI 1위 방탄소년단</small></span></a>
-<a href="kdrama/" data-start="content-tv-kdramas" style="--c:#ff8161"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 26h32L28 8l5-4 17 20L67 4l5 4-14 18h32a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H80l4 10h-8l-5-10H29l-5 10h-8l4-10H10a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6ZM50 76C36 66 30 60 30 52c0-11 14-14 20-4 6-10 20-7 20 4 0 8-6 14-20 24Z"/></svg><span>K-드라마<small>이번 주 AI 1위 갯마을 차차차</small></span></a>
-<a href="korean-movie/" data-start="content-film-korean" style="--c:#6fd6a6"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 46h88v44a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6ZM41 56v30l26-15ZM4 26L88 4l4 15L8 41ZM22 21.300l10 13.400 12-3.100-10-13.500ZM50 14l10 13.400 12-3.200-10-13.400Z"/></svg><span>한국 영화<small>이번 주 AI 1위 기생충</small></span></a>
-<a href="variety/" data-start="content-tv-reality" style="--c:#7cc4ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 4a18 18 0 0 1 18 18v20a18 18 0 0 1-36 0V22A18 18 0 0 1 50 4ZM20 44h7a23 23 0 0 0 46 0h7a30 30 0 0 1-26 29.700V88h16v8H30v-8h16V73.700A30 30 0 0 1 20 44Z"/></svg><span>예능<small>이번 주 AI 1위 나는 SOLO</small></span></a>
-<a href="webtoon/" data-start="content-webtoons" style="--c:#ff9ecb"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 8h76a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H50L28 94V72H12a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8ZM43 18h14l-3.500 26h-7ZM50 49a6 6 0 1 1 0 12a6 6 0 1 1 0-12Z"/></svg><span>웹툰<small>이번 주 AI 1위 전지적 독자 시점</small></span></a>
-<a href="travel/" data-start="places-travel-countries" style="--c:#b9a5ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 2c5 0 8 7 8 14v20l38 24v10L58 58v20l12 10v8l-20-6-20 6v-8l12-10V58L4 70V60l38-24V16c0-7 3-14 8-14Z"/></svg><span>여행 갈 나라<small>이번 주 AI 1위 일본</small></span></a>
+<a href="kpop/" data-start="content-music-kpop" style="--c:#ffc92e"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 4a28 28 0 1 1 0 56a28 28 0 1 1 0-56ZM50 14l5.6 12 13 1.500-9.600 9 2.600 13L50 43l-11.600 6.500 2.600-13-9.600-9 13-1.500ZM39 63h22v7H39ZM43 73h14l-2 23H45Z"/></svg><span>K-Pop<small>AI 종합 1위 방탄소년단</small></span></a>
+<a href="kdrama/" data-start="content-tv-kdramas" style="--c:#ff8161"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10 26h32L28 8l5-4 17 20L67 4l5 4-14 18h32a6 6 0 0 1 6 6v48a6 6 0 0 1-6 6H80l4 10h-8l-5-10H29l-5 10h-8l4-10H10a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6ZM50 76C36 66 30 60 30 52c0-11 14-14 20-4 6-10 20-7 20 4 0 8-6 14-20 24Z"/></svg><span>K-드라마<small>AI 종합 1위 갯마을 차차차</small></span></a>
+<a href="korean-movie/" data-start="content-film-korean" style="--c:#6fd6a6"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 46h88v44a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6ZM41 56v30l26-15ZM4 26L88 4l4 15L8 41ZM22 21.300l10 13.400 12-3.100-10-13.500ZM50 14l10 13.400 12-3.200-10-13.400Z"/></svg><span>한국 영화<small>AI 종합 1위 기생충</small></span></a>
+<a href="variety/" data-start="content-tv-reality" style="--c:#7cc4ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 4a18 18 0 0 1 18 18v20a18 18 0 0 1-36 0V22A18 18 0 0 1 50 4ZM20 44h7a23 23 0 0 0 46 0h7a30 30 0 0 1-26 29.700V88h16v8H30v-8h16V73.700A30 30 0 0 1 20 44Z"/></svg><span>예능<small>AI 종합 1위 나는 SOLO</small></span></a>
+<a href="webtoon/" data-start="content-webtoons" style="--c:#ff9ecb"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 8h76a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H50L28 94V72H12a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8ZM43 18h14l-3.500 26h-7ZM50 49a6 6 0 1 1 0 12a6 6 0 1 1 0-12Z"/></svg><span>웹툰<small>AI 종합 1위 전지적 독자 시점</small></span></a>
+<a href="travel/" data-start="places-travel-countries" style="--c:#b9a5ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 2c5 0 8 7 8 14v20l38 24v10L58 58v20l12 10v8l-20-6-20 6v-8l12-10V58L4 70V60l38-24V16c0-7 3-14 8-14Z"/></svg><span>여행 갈 나라<small>AI 종합 1위 일본</small></span></a>
 </div>
-<div class="week"><h2>이번 주, AI마다<br>1위가 이렇게 달라요</h2><p>같은 질문에 AI가 가장 자주 추천한 후보예요. 매주 새 측정이 나오면 바뀌어요.</p>
-<section><h3><a href="webtoon/">웹툰</a>, AI 6개가 꼽은 1위 6가지</h3>
-<p><b>전지적 독자 시점</b> (Naver AI Briefing, Claude Haiku 5.5, Google AI Overviews)<br><b>타인은 지옥이다</b> (GPT-6 Luna, Gemini 3.5 Flash-Lite)<br><b>유미의 세포들</b> (GPT-6 Luna)<br><b>나 혼자만 레벨업</b> (Naver AI Briefing)<br><b>스위트홈</b> (Gemini 3.5 Flash-Lite)<br><b>화산귀환</b> (Naver AI Tab)</p>
-<p>지난주에는 없던 후보: 이태원 클라쓰</p>
+<div class="week"><h2>이번 주, AI마다<br>1위가 이렇게 달라요</h2><p>같은 질문에 AI가 가장 자주 추천한 후보예요. 횟수가 같은 공동 1위는 모두 적었어요.</p>
+<section><h3><a href="webtoon/">웹툰</a> 1위 후보 6개</h3>
+<ul><li><b>전지적 독자 시점</b><small>Naver AI Briefing, Claude Haiku 5.5, Google AI Overviews</small></li><li><b>타인은 지옥이다</b><small>GPT-6 Luna, Gemini 3.5 Flash-Lite</small></li><li><b>유미의 세포들</b><small>GPT-6 Luna</small></li><li><b>나 혼자만 레벨업</b><small>Naver AI Briefing</small></li><li><b>스위트홈</b><small>Gemini 3.5 Flash-Lite</small></li><li><b>화산귀환</b><small>Naver AI Tab</small></li></ul>
+<p class="src">1위와 별개로 이번 주 16강에 새로 들어온 후보: 이태원 클라쓰</p>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-webtoons">GenRank.com 웹툰 순위</a> (2026-12-27 측정 주)</p></section>
-<section><h3><a href="kdrama/">K-드라마</a>, AI 6개가 꼽은 1위 4가지</h3>
-<p><b>갯마을 차차차</b> (GPT-6 Luna, Naver AI Briefing)<br><b>오징어 게임</b> (Claude Haiku 5.5, Naver AI Tab)<br><b>시그널</b> (Gemini 3.5 Flash-Lite)<br><b>사랑의 불시착</b> (Google AI Overviews)</p>
-<p>지난주에는 없던 후보: 대장금, 악의 꽃</p>
+<section><h3><a href="kdrama/">K-드라마</a> 1위 후보 4개</h3>
+<ul><li><b>갯마을 차차차</b><small>GPT-6 Luna, Naver AI Briefing</small></li><li><b>오징어 게임</b><small>Claude Haiku 5.5, Naver AI Tab</small></li><li><b>시그널</b><small>Gemini 3.5 Flash-Lite</small></li><li><b>사랑의 불시착</b><small>Google AI Overviews</small></li></ul>
+<p class="src">1위와 별개로 이번 주 16강에 새로 들어온 후보: 대장금, 악의 꽃</p>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-tv-kdramas">GenRank.com K-드라마 순위</a> (2026-12-27 측정 주)</p></section>
-<section><h3><a href="kpop/">K-Pop</a>, AI 6개가 꼽은 1위 3가지</h3>
-<p><b>방탄소년단</b> (GPT-6 Luna, Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab)<br><b>블랙핑크</b> (Gemini 3.5 Flash-Lite)<br><b>스트레이 키즈</b> (Google AI Overviews)</p>
-<p>지난주에는 없던 후보: 엔하이픈, 엔믹스</p>
+<section><h3><a href="kpop/">K-Pop</a> 1위 후보 3개</h3>
+<ul><li><b>방탄소년단</b><small>GPT-6 Luna, Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab</small></li><li><b>블랙핑크</b><small>Gemini 3.5 Flash-Lite</small></li><li><b>스트레이 키즈</b><small>Google AI Overviews</small></li></ul>
+<p class="src">1위와 별개로 이번 주 16강에 새로 들어온 후보: 엔하이픈, 엔믹스</p>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-music-kpop">GenRank.com K-Pop 순위</a> (2026-12-27 측정 주)</p></section>
-<section><h3><a href="korean-movie/">한국 영화</a>, AI 6개가 꼽은 1위 3가지</h3>
-<p><b>기생충</b> (GPT-6 Luna, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab)<br><b>극한직업</b> (Naver AI Briefing)<br><b>살인의 추억</b> (Claude Haiku 5.5)</p>
-<p>지난주에는 없던 후보: 신과함께: 죄와 벌</p>
+<section><h3><a href="korean-movie/">한국 영화</a> 1위 후보 3개</h3>
+<ul><li><b>기생충</b><small>GPT-6 Luna, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab</small></li><li><b>극한직업</b><small>Naver AI Briefing</small></li><li><b>살인의 추억</b><small>Claude Haiku 5.5</small></li></ul>
+<p class="src">1위와 별개로 이번 주 16강에 새로 들어온 후보: 신과함께: 죄와 벌</p>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-film-korean">GenRank.com 한국 영화 순위</a> (2026-12-27 측정 주)</p></section>
-<section><h3><a href="variety/">예능</a>, AI 6개가 꼽은 1위 2가지</h3>
-<p><b>나는 SOLO</b> (Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab)<br><b>흑백요리사: 요리 계급 전쟁</b> (GPT-6 Luna)</p>
+<section><h3><a href="variety/">예능</a> 1위 후보 2개</h3>
+<ul><li><b>나는 SOLO</b><small>Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab</small></li><li><b>흑백요리사: 요리 계급 전쟁</b><small>GPT-6 Luna</small></li></ul>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/content-tv-reality">GenRank.com 예능 순위</a> (2026-12-27 측정 주)</p></section>
-<section><h3><a href="travel/">여행 갈 나라</a>, AI 6개가 꼽은 1위 2가지</h3>
-<p><b>베트남</b> (Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab)<br><b>일본</b> (GPT-6 Luna, Claude Haiku 5.5)</p>
+<section><h3><a href="travel/">여행 갈 나라</a> 1위 후보 2개</h3>
+<ul><li><b>베트남</b><small>Naver AI Briefing, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Google AI Overviews, Naver AI Tab</small></li><li><b>일본</b><small>GPT-6 Luna, Claude Haiku 5.5</small></li></ul>
 <p class="src">출처: <a href="https://www.genrank.com/ko-kr/c/places-travel-countries">GenRank.com 여행 갈 나라 순위</a> (2026-12-27 측정 주)</p></section></div></div></main>
 <!--/main-->
 <footer><span id="src">출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a></span> <a href="credits.html">사진 출처</a></footer>
