@@ -31,7 +31,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 :focus-visible{outline:4px solid var(--ai);outline-offset:3px}
 h1:focus{outline:none}
 h1{font-weight:900;letter-spacing:-.045em;line-height:1.12}
-#demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 12px}
 .page{width:min(760px,100%);margin:0 auto;padding:clamp(28px,7vh,72px) 20px 40px}
 /* 시작 */
 .home h1{font-size:clamp(46px,12vw,92px)}
@@ -121,7 +120,6 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{
 </style>
 </head>
 <body data-topic="places-travel-countries">
-<div id="demo" hidden>예시 데이터입니다. AI와 순위는 모두 가짜예요.</div>
 <!--main: scripts/build-pages.mjs가 채웁니다-->
 <main id="app"><div class="hero" style="--c:#b9a5ff"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 2c5 0 8 7 8 14v20l38 24v10L58 58v20l12 10v8l-20-6-20 6v-8l12-10V58L4 70V60l38-24V16c0-7 3-14 8-14Z"/></svg><div class="page"><h1>여행 갈 나라<br>월드컵</h1><p>둘 중 하나를 15번 고르면, AI 6개 중 나랑 취향이 제일 비슷한 AI를 알려드려요.</p>
 <div class="act"><button data-start="places-travel-countries">시작하기</button><a href="./">다른 주제</a></div></div></div>
@@ -154,7 +152,6 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:10px}footer a{
 <script src="photos.js"></script>
 <script>
 const D = window.WORLDCUP, app = document.getElementById("app");
-document.getElementById("demo").hidden = !D.demo;
 let topic, week, edition, items, seed, picks, friend = null, busy = false, skip = null; // friend: 비교할 친구의 선택 15개
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; }
@@ -282,7 +279,7 @@ async function save(s, v) {
   x.save(); x.globalAlpha = 0.2; x.fillStyle = ink; x.translate(720, 690); x.scale(4, 4); x.fill(new Path2D(Art.iconPath(topic.key)), "evenodd"); x.restore();
   put(ok ? "나랑 취향이 제일 비슷한 AI는" : "AI 종합 1위", 130, 48, "#fff", 700); put(ok ? names(v.best) : items[0].name, 340, 170, "#fff"); put(ok ? count(v.best) : `내 대진 ${Game.stage(s.reached[0])}`, 500, 60, "#fff");
   put(`${topic.title} 월드컵, 내 1위`, 710, 42, ink, 700); put(items[s.winner].name, 850, 120, ink); put(`AI 종합 ${items[s.winner].rank}위`, 940, 50, ink);
-  put(`출처: GenRank.com${D.demo ? "  |  예시 데이터" : ""}`, 1030, 30, ink, 500);
+  put("출처: GenRank.com", 1030, 30, ink, 500);
   el("a", { href: c.toDataURL("image/png"), download: "ai-worldcup.png" }).click();
 }
 function route() {
