@@ -62,6 +62,27 @@
   }
   // 나만 고른 경기: 고를 수 있었던 AI가 셋 이상인데 모두 반대쪽을 고른 경기. AI가 많은 순
   const solo = (edition, matches) => matches.map((x) => ({ ...x, ...reaction(edition, x) })).filter((x) => x.compared >= 3 && !x.same).sort((a, b) => b.compared - a.compared);
+  // AI마다 가장 자주 언급한 후보. 같은 횟수면 모두. 하나도 언급하지 않은 AI는 뺀다
+  function tops({ models, items }) {
+    return models.map((m) => {
+      const r = items.map((i) => ({ name: i.name, v: i.votes[m.id] })).filter((x) => x.v && x.v[0] > 0 && x.v[1] > 0), max = Math.max(...r.map((x) => x.v[0] / x.v[1]));
+      const best = r.filter((x) => x.v[0] / x.v[1] === max);
+      return best.length ? { ai: m.name, names: best.map((x) => x.name), v: best[0].v } : null;
+    }).filter(Boolean);
+  }
+  // 지난 측정 주와 비교한 순위 변화. 오른 만큼 양수, 후보 16개에 새로 들어왔으면 null
+  const moves = (now, before) => Object.fromEntries(now.items.map((i) => { const p = before.items.find((x) => x.name === i.name); return [i.name, p ? p.rank - i.rank : null]; }));
+  // 취향이 맞는 AI의 다음 추천: 내가 일찍(16강, 8강) 떨어뜨린 후보 중 그 AI가 가장 자주 언급한 것
+  function next({ items }, reached, id) {
+    const rate = (i) => { const v = items[i].votes[id]; return v && v[1] > 0 ? v[0] / v[1] : 0; };
+    return items.map((_, i) => i).filter((i) => reached[i] <= 1 && rate(i) > 0).sort((a, b) => rate(b) - rate(a))[0] ?? null;
+  }
+  // 여러 주제의 결과를 AI별로 더한다. games: [{ edition, matches }]
+  function total(games) {
+    const sum = new Map();
+    for (const { edition, matches } of games) for (const m of compare(edition, matches)) { const t = sum.get(m.id) ?? { id: m.id, name: m.name, same: 0, compared: 0 }; t.same += m.same; t.compared += m.compared; sum.set(m.id, t); }
+    return [...sum.values()].sort((a, b) => b.same * a.compared - a.same * b.compared || b.compared - a.compared);
+  }
   const stage = (r) => ["16강 탈락", "8강 탈락", "4강 탈락", "준우승", "우승"][r];
-  g.Game = { N, MATCHES, order, play, stage, aiPick, compare, reaction, friendPick, compareFriend, split, solo };
+  g.Game = { N, MATCHES, order, play, stage, aiPick, compare, reaction, friendPick, compareFriend, split, solo, tops, moves, next, total };
 })(globalThis);

@@ -48,3 +48,19 @@ test("나만 고른 경기: AI 셋 이상이 모두 반대쪽을 고른 경기�
   assert.equal(Game.solo({ models: three, items: it }, [{ w: 0, l: 1 }, { w: 1, l: 0 }]).length, 1);
   assert.equal(Game.solo({ models: three.slice(1), items: it }, [{ w: 0, l: 1 }]).length, 0);
 });
+test("AI별 1위: 같은 횟수면 모두 넣고, 언급이 없는 AI는 뺀다", () => {
+  const t = Game.tops({ models, items }).map((x) => [x.ai, x.names.length]);
+  assert.deepEqual(t, [["down", 1], ["flat", 16], ["up", 1]]);
+});
+test("순위 변화: 오르면 양수, 새 후보는 null", () => {
+  assert.deepEqual(Game.moves({ items: [{ name: "a", rank: 1 }, { name: "b", rank: 2 }] }, { items: [{ name: "a", rank: 4 }] }), { a: 3, b: null });
+});
+test("다음 추천: 일찍 떨어뜨린 후보 중 그 AI가 가장 자주 언급한 것", () => {
+  const reached = Array(16).fill(0); reached[0] = 4; reached[1] = 3; reached[2] = 1;
+  assert.equal(Game.next({ items }, reached, "up"), 2); assert.equal(Game.next({ items }, reached, "none"), null);
+});
+test("주제 합계: AI별로 경기를 더한다", () => {
+  const p = []; let s; while (!(s = play(9, p)).done) p.push(s.pair[0] < s.pair[1] ? 0 : 1);
+  const g = { edition: { models, items }, matches: s.matches };
+  assert.deepEqual(Game.total([g, g]).map((m) => [m.id, m.same, m.compared]), [["up", 30, 30], ["down", 0, 30]]);
+});
